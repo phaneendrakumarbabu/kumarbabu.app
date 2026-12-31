@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080808" />
+  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-blue.webp" media="(min-width:741px)" />
+  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-blue-mobile.webp" media="(max-width:740px)" />
+  <link rel="canonical" href="https://kumarbabu.app/" />
+  <link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <title>
+    Goru Naga Phaneendra Kumar Babu — Cybersecurity Student & Developer
+  </title>
+  <meta name="description"
+    content="Goru Naga Phaneendra Kumar Babu is a cybersecurity student and developer specializing in secure applications, phishing defense, and network analysis." />
+  <meta property="og:title" content="Goru Naga Phaneendra Kumar Babu — Cybersecurity Student & Developer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kumarbabu.app/" />
+  <meta property="og:image" content="https://kumarbabu.app/assets/share.jpg" />
+  <meta property="og:image:alt" content="Kumar Babu, full-stack developer and cybersecurity student" />
+  <meta property="og:description"
+    content="Explore my cybersecurity projects, AI tools and web apps, including ShadowGraph and WanderWise AI." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+  <script defer src="assets/motion-effects.js"></script>
+  <script defer src="assets/email.min.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <div id="progress"></div>
+    <a class="brand" href="#hero" aria-label="Kumar Babu, back to top"><svg viewBox="0 0 56 36" aria-hidden="true"
+        class="mark">
+        <path fill="currentColor" d="M1 2h8v13L21 2h10L17 17l15 17H21L9 20v14H1Z" />
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M30 2H44C56 2 58 13 51 17C59 20 57 34 45 34H30L23 26V10ZM32 9V15H43C48 15 48 9 43 9ZM32 21V27H44C49 27 49 21 44 21Z" />
+      </svg><span>Kumar Babu</span></a>
+    <nav aria-label="Main" id="main-nav">
+      <a href="#projects">Projects</a><a href="#about">About me</a>
+      <a href="#manifesto">Manifesto</a><a href="#awards">Awards</a><a href="#contact">Contact</a>
+      <a class="mobile-cv" href="kumarbabu_cv.pdf" download="Kumar_Babu_CV.pdf">Download CV ↓</a>
+    </nav>
+    <div class="header-tools">
+      <button class="talk" data-message>
+        Let’s talk
+        <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+          height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M7 7h10v10" />
+          <path d="M7 17 17 7" />
+        </svg>
+      </button>
+      <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">
+        <svg aria-hidden="true" class="lucide lucide-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 5h16" />
+          <path d="M4 12h16" />
+          <path d="M4 19h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section id="hero">
+      <svg class="word" viewBox="0 0 1000 420" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="developer-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset=".06" stop-color="var(--blue)" />
+            <stop offset=".88" stop-color="var(--charcoal)" />
+            <stop offset="1" stop-color="var(--bg)" />
+          </linearGradient>
+        </defs>
+        <text x="-10" y="410" textLength="1020" lengthAdjust="spacingAndGlyphs" font-family="Anton" font-size="470">
+          DEVELOPER
+        </text>
+      </svg>
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="portrait">
+        <picture>
+          <source media="(max-width:740px)" srcset="assets/kumar-blue-mobile.webp" />
+          <img src="assets/kumar-blue.webp" width="1122" height="1402" fetchpriority="high"
+            alt="Kumar Babu wearing a black suit coat and a silver lapel pin with blue rim lighting"
+            alt="Kumar Babu wearing a black blazer and open-collar black shirt with blue rim lighting" />
+        </picture>
+      </div>
+      <button id="ambient-toggle" aria-label="Pause background animation" hidden></button>
+      <div class="intro">
+        <div class="script">Hello, I’m</div>
+        <h1>Kumar<br />Babu<span>.</span></h1>
+        <h2>Full-stack developer</h2>
+        <p>
+          I build secure web apps, AI support tools and browser extensions
+          that flag phishing links.
+        </p>
+        <div class="actions">
+          <a class="primary" href="#projects">View work
+            <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 5v14" />
+              <path d="m19 12-7 7-7-7" />
+            </svg></a>
+          <a class="secondary" href="kumarbabu%20resume.pdf" download="Kumar_Babu_Resume.pdf">Résumé
+            <svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg></a>
+        </div>
+      </div>
+      <aside aria-label="Experience">
+        <a class="award-note" href="#awards" title="See awards and certificates"><svg aria-hidden="true"
+            class="lucide lucide-trophy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+            <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+            <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+            <path d="M4 22h16" />
+            <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+            <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+          </svg><span>TechSprint winner<small>GDG KARE · 2026</small></span></a>
+        <div class="stats">
+          <div><b data-suffix="">15</b><span>Projects built</span></div>
+          <div><b>30+</b><span>Technologies</span></div>
+          <div><b data-suffix="">5</b><span>Hackathons</span></div>
+        </div>
+      </aside>
+      <div class="hero-foot">
+        <a class="availability" href="#contact">Available for internships</a>
+        <a class="down" href="#projects">Scroll to explore
+          <svg aria-hidden="true" class="lucide lucide-move-down" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m8 18 4 4 4-4" />
+            <path d="M12 2v20" />
+          </svg></a>
+        <div class="social">
+          <a href="https://github.com/phaneendrakumarbabu" target="_blank" rel="noopener">GitHub
+            <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg></a><a href="https://www.linkedin.com/in/kumar-babu-b67b50320" target="_blank" rel="noopener">LinkedIn
+            <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="heading">
+        <h2>Selected projects</h2>
+        <hr />
+        <a href="#archive" class="jump">All 15 projects
+          <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 5v14" />
+            <path d="m19 12-7 7-7-7" />
+          </svg></a>
+      </div>
+      <div class="cards">
+        <a class="card" href="https://github.com/phaneendrakumarbabu/shadow-graph" target="_blank" rel="noopener">
+          <div class="art cover-1" aria-hidden="true">
+            <span><svg aria-hidden="true" class="lucide lucide-waypoints" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m10.586 5.414-5.172 5.172" />
+                <path d="m18.586 13.414-5.172 5.172" />
+                <path d="M6 12h12" />
+                <circle cx="12" cy="20" r="2" />
+                <circle cx="12" cy="4" r="2" />
+                <circle cx="20" cy="12" r="2" />
+                <circle cx="4" cy="12" r="2" />
+              </svg>Shadow<br />Graph</span>
+          </div>
+          <div class="caption">
+            <small>01 &nbsp;/&nbsp; Cybersecurity</small>
+            <h3>ShadowGraph</h3>
+            <p>
+              Maps network activity to uncover multi-stage attacks that
+              individual alerts can miss.
+            </p>
+            <div class="project-go">
+              View code
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </div>
+          </div>
+        </a>
+        <a class="card" href="https://github.com/phaneendrakumarbabu/rag-customer-support" target="_blank"
+          rel="noopener">
+          <div class="art cover-2" aria-hidden="true">
+            <span><svg aria-hidden="true" class="lucide lucide-audio-lines" xmlns="http://www.w3.org/2000/svg"
+                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 10v3" />
+                <path d="M6 6v11" />
+                <path d="M10 3v18" />
+                <path d="M14 8v7" />
+                <path d="M18 5v13" />
+                <path d="M22 10v3" />
+              </svg>Support<br />AI</span>
+          </div>
+          <div class="caption">
+            <small>02 &nbsp;/&nbsp; Applied AI</small>
+            <h3>RAG Customer Support Agent</h3>
+            <p>
+              Answers support questions from uploaded documents and cites the
+              passages behind each answer.
+            </p>
+            <div class="project-go">
+              View code
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </div>
+          </div>
+        </a>
+        <a class="card" href="https://wanderwise-ai-main.vercel.app" target="_blank" rel="noopener">
+          <div class="art cover-3" aria-hidden="true">
+            <span><svg aria-hidden="true" class="lucide lucide-mountain" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
+              </svg>Wander<br />Wise</span>
+          </div>
+          <div class="caption">
+            <small>03 &nbsp;/&nbsp; Travel planning</small>
+            <h3>WanderWise AI</h3>
+            <p>
+              Turns a destination and travel preferences into a personalized
+              day-by-day itinerary.
+            </p>
+            <div class="project-go">
+              Live demo
+              <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="more">
+        <h3>More projects</h3>
+        <ul>
+          <li>
+            <a href="https://ai-resume-analyser-seven-zeta.vercel.app">ResumeAI Pro ↗</a>
+          </li>
+          <li>
+            <a href="https://learning-content-generator.netlify.app/">CodeCrafters ↗</a>
+          </li>
+          <li><a href="#archive" data-creative>Desktop Pet App ↓</a></li>
+          <li><a href="#archive" data-creative>3D Solar System ↓</a></li>
+          <li>
+            <a href="https://github.com/phaneendrakumarbabu/ml-based-phishing-awareness-defence-extension">Phishing
+              Detection Extension ↗</a>
+          </li>
+        </ul>
+      </div>
+      <details id="archive">
+        <summary>Project archive</summary>
+
+        <div class="filters">
+          <button data-filter="all">All projects (15)</button><button data-filter="security">Security &amp;
+            Defense</button><button data-filter="ai-web">AI &amp; Full-Stack</button><button data-filter="tools">Tools
+            &amp; Cryptography</button><button data-filter="creative">Creative</button>
+        </div>
+        <p id="result-count" role="status"></p>
+        <div id="list"></div>
+      </details>
+    </section>
+    <section id="about" class="feature" aria-labelledby="about-title">
+      <div class="feature-title">
+        <h2 id="about-title">About me</h2>
+        <a href="#manifesto">The manifesto ↓</a>
+      </div>
+      <div class="profile-columns">
+        <div class="bio">
+          <p>
+            I’m <strong>Goru Naga Phaneendra Kumar Babu</strong>, a
+            cybersecurity student and full-stack developer.
+          </p>
+          <p>
+            I test how web apps and Chrome extensions handle suspicious links,
+            unexpected input and unauthorized access. I also practice network
+            analysis and penetration testing through capture-the-flag
+            challenges.
+          </p>
+          <a href="#contact"><span aria-hidden="true">✦</span> Available for remote work ↗</a>
+        </div>
+        <div id="apart">
+          <h3>What sets me apart</h3>
+          <p>
+            When I build a security tool, I design the warning as carefully as
+            the detection logic. My browser extension checks suspicious links
+            against threat intelligence and shows people when a site might be
+            unsafe.
+          </p>
+          <dl>
+            <div>
+              <dt>Projects built</dt>
+              <dd>15</dd>
+            </div>
+            <div>
+              <dt>Security tools</dt>
+              <dd>4+</dd>
+            </div>
+            <div>
+              <dt>Hackathon win</dt>
+              <dd>1</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <h3 class="stack-title" id="stack">Technical background</h3>
+      <div id="skills-matrix">
+        <div class="discipline">
+          <h4>
+            <svg aria-hidden="true" class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>Security &amp; defense
+          </h4>
+          <ul>
+            <li>Burp Suite</li>
+            <li>Wireshark</li>
+            <li>Kali Linux</li>
+            <li>Threat Modeling</li>
+            <li>Vulnerability Assessment</li>
+            <li>Packet Analysis</li>
+            <li>Phishing Defense</li>
+          </ul>
+        </div>
+        <div class="discipline">
+          <h4>
+            <svg aria-hidden="true" class="lucide lucide-braces" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+              <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+            </svg>Languages &amp; core
+          </h4>
+          <ul>
+            <li>Python</li>
+            <li>TypeScript</li>
+            <li>JavaScript</li>
+            <li>SQL &amp; SQLite</li>
+            <li>HTML5 / CSS3</li>
+          </ul>
+        </div>
+        <div class="discipline">
+          <h4>
+            <svg aria-hidden="true" class="lucide lucide-layers" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+              <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+              <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+            </svg>Full-stack development
+          </h4>
+          <ul>
+            <li>React 18</li>
+            <li>Next.js 15</li>
+            <li>Flask</li>
+            <li>Tailwind CSS</li>
+            <li>Vite</li>
+            <li>RESTful APIs</li>
+          </ul>
+        </div>
+        <div class="discipline">
+          <h4>
+            <svg aria-hidden="true" class="lucide lucide-cloud" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" />
+            </svg>AI, APIs &amp; cloud
+          </h4>
+          <ul>
+            <li>Google Gemini AI</li>
+            <li>Firebase &amp; Genkit</li>
+            <li>VirusTotal API</li>
+            <li>OpenCV</li>
+            <li>Git &amp; GitHub</li>
+            <li>Vercel</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="manifesto" class="feature" aria-labelledby="manifesto-title">
+      <div class="feature-title">
+        <h2 id="manifesto-title">The manifesto</h2>
+        <a href="#process">Work process ↓</a>
+      </div>
+      <div id="principles">
+        <article>
+          <div class="principle-art">
+            <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-strategy.webp" alt="" />
+            <span aria-hidden="true">01</span>
+          </div>
+          <div class="principle-copy">
+            <small>Strategy</small>
+            <h3>Security-first thinking</h3>
+            <p>
+              I map out what could go wrong before I write code. That tells me
+              where to check access and how to protect sensitive data.
+            </p>
+          </div>
+        </article>
+        <article>
+          <div class="principle-art">
+            <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-architecture.webp"
+              alt="" />
+            <span aria-hidden="true">02</span>
+          </div>
+          <div class="principle-copy">
+            <small>Engineering</small>
+            <h3>Scalable architecture</h3>
+            <p>
+              I separate the interface, application logic and data so each
+              part can grow without forcing a rewrite.
+            </p>
+          </div>
+        </article>
+        <article>
+          <div class="principle-art">
+            <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-ui.webp" alt="" />
+            <span aria-hidden="true">03</span>
+          </div>
+          <div class="principle-copy">
+            <small>UX &amp; UI</small>
+            <h3>Functional interfaces</h3>
+            <p>
+              A warning should explain the risk and give people a clear next
+              step. I apply that rule to every screen I design.
+            </p>
+          </div>
+        </article>
+        <article>
+          <div class="principle-art">
+            <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-ai.webp" alt="" />
+            <span aria-hidden="true">04</span>
+          </div>
+          <div class="principle-copy">
+            <small>AI &amp; security</small>
+            <h3>AI-driven security</h3>
+            <p>
+              I use machine learning to flag suspicious patterns and show the
+              evidence behind an alert so people can verify it.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="awards">
+      <div class="heading">
+        <h2>Awards &amp; credentials</h2>
+        <hr />
+      </div>
+      <div class="honors">
+        <h3>Hackathons</h3>
+        <div class="record">
+          <small>2026</small>
+          <div>GDG On Campus KARE TechSprint</div>
+          <span><svg aria-hidden="true" class="lucide lucide-trophy" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+              <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+              <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+              <path d="M4 22h16" />
+              <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+              <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+            </svg>
+            Winner</span>
+        </div>
+        <div class="record">
+          <small>2025</small>
+          <div>DISFRUTAR 2K25 Hackathon</div>
+          <span><svg aria-hidden="true" class="lucide lucide-award" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+              <circle cx="12" cy="8" r="6" />
+            </svg>
+            3rd place</span>
+        </div>
+        <div class="record">
+          <small>2026</small>
+          <div>Cognizant Technoverse Hackathon</div>
+          <span>Participant</span>
+        </div>
+        <div class="record">
+          <small>2025</small>
+          <div>Google Cloud Gen AI Exchange Hackathon</div>
+          <span>Participant</span>
+        </div>
+        <div class="record">
+          <small>2025</small>
+          <div>ACM 2K25 Hackathon</div>
+          <span>Participant</span>
+        </div>
+      </div>
+      <div class="proof">
+        <h3>Certificates &amp; recommendation</h3>
+        <a class="record" href="credentials/cognizant.png" target="_blank" rel="noopener"><img
+            src="assets/doc-cognizant.webp" width="84" height="55" alt="" loading="lazy" /><small>2026</small>
+          <div>
+            Technoverse Hackathon · Appreciation<small>Cognizant</small>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="record" href="credentials/google-cloud.pdf" target="_blank" rel="noopener"><img
+            src="assets/doc-google-cloud.webp" width="84" height="55" alt="" loading="lazy" /><small>2025</small>
+          <div>
+            Gen AI Exchange · Participation<small>Google Cloud × Hack2skill</small>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="record" href="credentials/deloitte.pdf" target="_blank" rel="noopener"><img
+            src="assets/doc-deloitte.webp" width="84" height="55" alt="" loading="lazy" /><small>2026</small>
+          <div>
+            Cyber Job Simulation · Completion<small>Deloitte × Forage</small>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="record" href="credentials/prodigy.pdf" target="_blank" rel="noopener"><img
+            src="assets/doc-prodigy.webp" width="84" height="55" alt="" loading="lazy" /><small>2025</small>
+          <div>
+            Cybersecurity Internship · Completion<small>Prodigy InfoTech</small>
+          </div>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="record" href="credentials/recommendation.pdf" target="_blank" rel="noopener"><img
+            src="assets/doc-recommendation.webp" width="84" height="55" alt="" loading="lazy" /><small>2025</small>
+          <div>Letter of Recommendation<small>Prodigy InfoTech</small></div>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="internship">
+        <svg aria-hidden="true" class="lucide lucide-briefcase-business" xmlns="http://www.w3.org/2000/svg" width="24"
+          height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 12h.01" />
+          <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+          <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+          <rect width="20" height="14" x="2" y="6" rx="2" />
+        </svg>
+        <h3>Cybersecurity intern<br /><span>Prodigy InfoTech</span></h3>
+        <p>
+          I built Python tools to analyze phishing threats, check password
+          strength and encrypt data.
+        </p>
+        <small>Jul – Aug 2025</small>
+      </div>
+    </section>
+    <div class="band">
+      <section id="education">
+        <h2>Education &amp; Skills</h2>
+        <h3>Education</h3>
+        <p>
+          <small>2023 – Present</small>B.Tech, Computer Science Engineering<br /><span>Cybersecurity · Kalasalingam
+            Academy of Research and Education,
+            Tamil Nadu</span>
+        </p>
+        <p>
+          <small>2021 – 2023</small>Intermediate (MPC)<br /><span>Board of Intermediate Education, Andhra Pradesh</span>
+        </p>
+        <p>
+          <small>2021</small>Secondary School Certificate<br /><span>SASI EM High School, Mandapeta</span>
+        </p>
+        <hr />
+        <h3>Skills</h3>
+        <div class="chips">
+          <span>React</span><span>Next.js</span><span>Node.js</span><span>TypeScript</span><span>Python</span><span>SQL/MongoDB</span><span>Tailwind</span><span>Git</span><span>Docker</span><span>Linux</span><span>Network
+            Security</span><span>OWASP</span>
+        </div>
+      </section>
+      <section id="process">
+        <h2>Work process</h2>
+        <ol>
+          <li>
+            <b>01</b><i><!-- @license lucide-static v1.94.0 - ISC -->
+              <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21 21-4.34-4.34" />
+                <circle cx="11" cy="11" r="8" />
+              </svg>
+            </i>
+            <div>
+              <h3>Discover</h3>
+              Identify users, goals and risks.
+            </div>
+          </li>
+          <li>
+            <b>02</b><i><!-- @license lucide-static v1.94.0 - ISC -->
+              <svg aria-hidden="true" class="lucide lucide-pen-tool" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="m18 13-.654-4.736a4 4 0 0 0-2.756-3.266l-9.163-2.9a2 2 0 0 0-2.017.493l-.82.819a2 2 0 0 0-.492 2.017l2.9 9.163a4 4 0 0 0 3.266 2.756L13 18" />
+                <path
+                  d="M18.648 12.352a1.205 1.205 0 0 1 1.704 0l1.296 1.296a1.205 1.205 0 0 1 0 1.704l-6.296 6.296a1.205 1.205 0 0 1-1.704 0l-1.296-1.296a1.205 1.205 0 0 1 0-1.704z" />
+                <path d="m3 3 6.586 6.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+            </i>
+            <div>
+              <h3>Design</h3>
+              Map journeys and sketch interfaces.
+            </div>
+          </li>
+          <li>
+            <b>03</b><i><!-- @license lucide-static v1.94.0 - ISC -->
+              <svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" />
+              </svg>
+            </i>
+            <div>
+              <h3>Build</h3>
+              Connect the interface, API and data.
+            </div>
+          </li>
+          <li>
+            <b>04</b><i><!-- @license lucide-static v1.94.0 - ISC -->
+              <svg aria-hidden="true" class="lucide lucide-shield-check" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </i>
+            <div>
+              <h3>Secure</h3>
+              Test permissions and validate inputs.
+            </div>
+          </li>
+          <li>
+            <b>05</b><i><!-- @license lucide-static v1.94.0 - ISC -->
+              <svg aria-hidden="true" class="lucide lucide-rocket" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+                <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+              </svg>
+            </i>
+            <div>
+              <h3>Deploy</h3>
+              Ship, monitor and refine.
+            </div>
+          </li>
+        </ol>
+      </section>
+      <blockquote>
+        <b>“</b>Great software isn't just built to work. It's built to last,
+        and to be safe.
+        <div class="script">Kumarbabu</div>
+        <a href="#contact">Let's build something great together <span class="star">✦</span></a>
+      </blockquote>
+    </div>
+    <section id="contact">
+      <div>
+        <h2>Let’s work <span class="star">✦</span><br />together</h2>
+        <p>
+          I’m available for internships and remote projects. I usually reply
+          within 24 hours.
+        </p>
+        <button class="open primary" data-message>
+          Send a message
+          <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24"
+            height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+          </svg>
+        </button>
+      </div>
+      <div class="rows">
+        <div>
+          <i><!-- @license lucide-static v1.94.0 - ISC -->
+            <svg aria-hidden="true" class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+            </svg> </i><a href="mailto:goruphaneendra@gmail.com">goruphaneendra@gmail.com</a><button id="copy"
+            aria-label="Copy email">
+            <!-- @license lucide-static v1.94.0 - ISC -->
+            <svg aria-hidden="true" class="lucide lucide-copy" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+          </button>
+        </div>
+        <a href="https://kumarbabu.app"><i><!-- @license lucide-static v1.94.0 - ISC -->
+            <svg aria-hidden="true" class="lucide lucide-globe" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg> </i>kumarbabu.app</a>
+        <div>
+          <i><!-- @license lucide-static v1.94.0 - ISC -->
+            <svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+            </svg> </i><a href="tel:+919392828456">+91 93928 28456</a>
+        </div>
+        <div>
+          <i><!-- @license lucide-static v1.94.0 - ISC -->
+            <svg aria-hidden="true" class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24"
+              height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg> </i>India · Available for remote work
+        </div>
+      </div>
+      <div class="desk">
+        <div class="laptop">
+          <img width="800" height="500" src="assets/screen.webp" alt="Kumar Babu portfolio homepage on a laptop"
+            loading="lazy" fetchpriority="low" />
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="foot-logo" href="#hero" aria-label="Kumar Babu, home"><svg viewBox="0 0 56 36" aria-hidden="true"
+        class="mark">
+        <path fill="currentColor" d="M1 2h8v13L21 2h10L17 17l15 17H21L9 20v14H1Z" />
+        <path fill="currentColor" fill-rule="evenodd"
+          d="M30 2H44C56 2 58 13 51 17C59 20 57 34 45 34H30L23 26V10ZM32 9V15H43C48 15 48 9 43 9ZM32 21V27H44C49 27 49 21 44 21Z" />
+      </svg></a>
+    © Goru Naga Phaneendra Kumar Babu. All rights reserved.
+    <a href="kumarbabu_cv.pdf" download="Kumar_Babu_CV.pdf">Download CV</a><a href="kumarbabu%20resume.pdf"
+      download="Kumar_Babu_Resume.pdf">↓ Résumé</a><a
+      href="https://www.linkedin.com/in/kumar-babu-b67b50320">LinkedIn</a><a
+      href="https://github.com/phaneendrakumarbabu">GitHub</a><a href="#hero">Back to top ↑</a>
+  </footer>
+  <a id="back-to-top" href="#hero" aria-label="Back to top" hidden>↑</a>
+  <dialog aria-labelledby="contact-title">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="contact-title">Send me a message</h2>
+    <p>
+      Tell me about your project or internship opportunity. I usually reply
+      within 24 hours.
+    </p>
+    <form id="contact-form">
+      <label>Your name<input name="from_name" autocomplete="name" required /></label><label>Email address<input
+          type="email" name="from_email" autocomplete="email" required /></label><label>Subject<input name="subject"
+          required /></label><label>Message<textarea name="message" rows="5" required></textarea></label><button
+        class="primary">Send message →</button><output role="status"></output>
+    </form>
+  </dialog>
+</body>
+
+</html>

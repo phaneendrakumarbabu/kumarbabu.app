@@ -211,7 +211,121 @@ reduced.addEventListener("change", requestUpdate);
 // The first resize notification also initializes the scroll indicators.
 new ResizeObserver(requestUpdate).observe(document.body);
 
-// Keep hero ambient toggle working smoothly (blue cursor glow removed for monochrome theme).
+// Monochrome glass custom cursor (fine pointer + motion allowed only).
+(() => {
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  dot.setAttribute("aria-hidden", "true");
+  const ring = document.createElement("div");
+  ring.className = "cursor-ring";
+  ring.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  ring.append(label);
+  document.body.append(ring, dot);
+
+  let enabled = false;
+  let tx = -100, ty = -100, rx = -100, ry = -100;
+  let rafId = 0;
+
+  function syncCursorMode() {
+    enabled = finePointer.matches && !reduced.matches;
+    document.documentElement.classList.toggle("has-custom-cursor", enabled);
+    if (!enabled) {
+      dot.classList.remove("visible", "hover", "labeled", "pressed", "text");
+      ring.classList.remove("visible", "hover", "labeled", "pressed", "text");
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function step() {
+    const dx = tx - rx;
+    const dy = ty - ry;
+    rx += dx * 0.22;
+    ry += dy * 0.22;
+    ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+    if (Math.abs(dx) > 0.15 || Math.abs(dy) > 0.15) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      rx = tx;
+      ry = ty;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      rafId = 0;
+    }
+  }
+
+  function updateState(target) {
+    if (!target || !(target instanceof Element)) return;
+    const isText = !!target.closest("input, textarea, [contenteditable='true']");
+    const card = target.closest(".card");
+    const cert = target.closest(".proof a.record");
+    const interactive = !!target.closest("a, button, summary, #list article");
+
+    dot.classList.toggle("text", isText);
+    ring.classList.toggle("text", isText);
+
+    if (card) {
+      label.textContent = "View ↗";
+      dot.classList.add("labeled");
+      ring.classList.add("labeled");
+      dot.classList.remove("hover");
+      ring.classList.remove("hover");
+    } else if (cert) {
+      label.textContent = "Open ↗";
+      dot.classList.add("labeled");
+      ring.classList.add("labeled");
+      dot.classList.remove("hover");
+      ring.classList.remove("hover");
+    } else {
+      dot.classList.remove("labeled");
+      ring.classList.remove("labeled");
+      dot.classList.toggle("hover", !isText && interactive);
+      ring.classList.toggle("hover", !isText && interactive);
+    }
+  }
+
+  addEventListener("pointermove", (e) => {
+    if (!enabled || e.pointerType !== "mouse") return;
+    tx = e.clientX;
+    ty = e.clientY;
+    if (!dot.classList.contains("visible")) {
+      rx = tx;
+      ry = ty;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      dot.classList.add("visible");
+      ring.classList.add("visible");
+    }
+    dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    updateState(e.target);
+    if (!rafId) rafId = requestAnimationFrame(step);
+  }, { passive: true });
+
+  addEventListener("scroll", () => {
+    if (!enabled || !dot.classList.contains("visible")) return;
+    updateState(document.elementFromPoint(tx, ty));
+  }, { passive: true });
+
+  addEventListener("pointerdown", (e) => {
+    if (!enabled || e.pointerType !== "mouse") return;
+    ring.classList.add("pressed");
+  });
+  addEventListener("pointerup", () => {
+    ring.classList.remove("pressed");
+  });
+  document.addEventListener("pointerleave", () => {
+    dot.classList.remove("visible", "pressed");
+    ring.classList.remove("visible", "pressed");
+  });
+  addEventListener("blur", () => {
+    dot.classList.remove("visible", "pressed");
+    ring.classList.remove("visible", "pressed");
+  });
+
+  finePointer.addEventListener("change", syncCursorMode);
+  reduced.addEventListener("change", syncCursorMode);
+  syncCursorMode();
+})();
 // Reveal each element once, including individual cards in the horizontal gallery.
 // The default state stays visible without JavaScript or when motion is disabled.
 function setupReveals() {

@@ -211,16 +211,7 @@ reduced.addEventListener("change", requestUpdate);
 // The first resize notification also initializes the scroll indicators.
 new ResizeObserver(requestUpdate).observe(document.body);
 
-// Keep the cursor glow on its own small layer instead of repainting the page.
-const glow = document.createElement("div");
-glow.className = "cursor-glow";
-glow.setAttribute("aria-hidden", "true");
-document.body.append(glow);
-addEventListener("pointermove", (e) => {
-  if (reduced.matches || e.pointerType !== "mouse" || innerWidth < 1000) return;
-  glow.style.transform =
-    "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
-});
+// Keep hero ambient toggle working smoothly (blue cursor glow removed for monochrome theme).
 // Reveal each element once, including individual cards in the horizontal gallery.
 // The default state stays visible without JavaScript or when motion is disabled.
 function setupReveals() {

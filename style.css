@@ -27,40 +27,36 @@
 }
 :root {
   color-scheme: dark;
-  --soft: #cecece;
-  --glass: #101010ee;
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --border: #262626;
+  --border-strong: #666666;
+  --text: #EDEDED;
+  --text-muted: #9A9A9A;
+  --word-top: #4A4A4A;
+
+  --soft: var(--text);
   --shade: #000000d9;
-  --rim: #2563eb29;
-  --cursor: #438dff0d;
-  --mist: #adadb1;
-  --ice: #ededed;
-  --bg: #080808;
-  --nav: #101010;
-  --charcoal: #181818;
-  --gunmetal: #202020;
-  --chip: #262626;
-  --steel: #353535;
-  --panel: #121212;
-  --raised: #181818;
-  --line: 1px solid var(--steel);
-  --outline: 1px solid rgb(64 135 255 / 0.42);
-  --blue: #2563eb;
-  --highlight: #549aff;
-  --button: var(--blue);
-  --button-hover: #194fcc;
-  --accent: #78b5ff;
-  --paper: #f5f5f5;
-  --muted: #b3b3b6;
-  --glow: #2563eb1a;
-  --metal: #666;
+  --mist: var(--text-muted);
+  --ice: var(--text);
+  --nav: var(--surface);
+  --charcoal: var(--surface);
+  --gunmetal: var(--surface);
+  --chip: var(--surface);
+  --steel: var(--border);
+  --panel: var(--surface);
+  --raised: var(--surface);
+  --line: 1px solid var(--border);
+  --paper: var(--text);
+  --muted: var(--text-muted);
+  --metal: var(--border-strong);
   --pad: max(4.6vw, (100vw - 1700px) / 2);
   --space: clamp(56px, 5.8vw, 110px);
   --section: clamp(38px, 4vw, 76px);
   --button-text: 550 clamp(14px, 1.02vw, 18px)/1.3 Inter, sans-serif;
-  --subtle: #aeafb5;
-  --accent-ink: #4284ff;
+  --subtle: var(--text-muted);
   --bar-height: clamp(64px, 5.25vw, 94px);
-  --radius-lg: 12px;
+  --radius-lg: 20px;
   --xs: 0.4rem;
   --s: 0.75rem;
   --m: 1.25rem;
@@ -87,7 +83,7 @@ dialog {
   background: var(--bg);
   color: var(--paper);
   font: var(--body);
-  accent-color: var(--blue);
+  accent-color: var(--text);
 }
 small,
 .stats,
@@ -116,11 +112,15 @@ strong,
 h3,
 .open,
 .stat-num {
-  color: var(--accent);
+  color: var(--text);
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 :focus-visible {
-  outline: 3px solid var(--paper);
-  outline-offset: 3px;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 h1,
 h2 {
@@ -162,7 +162,7 @@ svg {
   inset: -30%;
   background: radial-gradient(
     ellipse 13% 50% at 62% 49%,
-    var(--rim),
+    rgba(255, 255, 255, 0.06),
     transparent
   );
   transform: rotate(25deg);
@@ -170,7 +170,7 @@ svg {
 .atmosphere::after {
   background: radial-gradient(
     ellipse 5% 60% at 35% 40%,
-    var(--glow),
+    rgba(255, 255, 255, 0.04),
     transparent
   );
 }
@@ -181,8 +181,7 @@ svg {
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 7px 1px var(--blue);
+  background: var(--text);
   opacity: 0;
 }
 #ambient-toggle {
@@ -193,10 +192,10 @@ svg {
   z-index: 2;
   width: 36px;
   height: 36px;
-  border: var(--line);
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: var(--glass);
-  color: var(--paper);
+  background: var(--surface);
+  color: var(--text);
 }
 #ambient-toggle::before {
   content: "";
@@ -271,7 +270,7 @@ svg {
 }
 #education small {
   float: right;
-  color: var(--accent);
+  color: var(--text-muted);
 }
 #education p span {
   color: var(--muted);
@@ -304,7 +303,7 @@ ol:before {
   bottom: 1.4em;
   left: calc(var(--offset) + 1.3em);
   width: 1px;
-  background: linear-gradient(var(--blue) var(--fill), var(--steel) 0);
+  background: linear-gradient(var(--text) var(--fill), var(--border) 0);
 }
 ol li {
   gap: 0;
@@ -316,7 +315,7 @@ ol li + li {
 li b {
   font: var(--num);
   font-size: 1.25em;
-  color: var(--accent);
+  color: var(--text);
   width: calc(var(--offset) / 1.25);
   flex: none;
 }
@@ -330,7 +329,6 @@ li i + div {
   font-size: 0.9em;
 }
 blockquote {
-  background: linear-gradient(125deg, var(--steel), var(--nav));
   display: flex;
   flex-direction: column;
   font-size: 1.32em;
@@ -338,7 +336,7 @@ blockquote {
 }
 blockquote b {
   font: 6em/0.8 Georgia;
-  color: var(--accent);
+  color: var(--text);
   height: 0.55em;
 }
 blockquote .script {
@@ -381,7 +379,6 @@ blockquote .star {
   padding: var(--xs);
 }
 .desk {
-  background: radial-gradient(ellipse, var(--glow), transparent 70%);
   padding: 12% 0;
 }
 .laptop {
@@ -411,31 +408,16 @@ blockquote .star {
   );
   clip-path: polygon(10% 0, 90% 0, 100% 90%, 98% 100%, 2% 100%, 0 90%);
 }
-.cursor-glow {
-  display: none;
-}
-@media (min-width: 1000px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-glow {
-    display: block;
-    position: fixed;
-    top: -180px;
-    left: -180px;
-    width: 360px;
-    height: 360px;
-    transform: translate3d(-400px, -400px, 0);
-    pointer-events: none;
-    background: radial-gradient(closest-side, var(--cursor), transparent);
-    z-index: 6;
-  }
-}
+
 #back-to-top {
   position: fixed;
   bottom: var(--m);
   right: var(--m);
   padding: var(--s) var(--m);
-  border: var(--outline);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius);
-  background: var(--panel);
+  background: var(--surface);
+  color: var(--text);
   font-size: 1rem;
 }
 #awards {
@@ -466,14 +448,28 @@ blockquote .star {
 .record span {
   font: var(--mono);
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
 }
-.honors .record:nth-child(-n + 3) span {
-  color: var(--accent);
+.honors .record:nth-of-type(1) span {
+  background: var(--text);
+  color: #111111;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.honors .record:nth-of-type(2) span {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+}
+.honors .record:nth-of-type(n + 3) span {
+  color: var(--text-muted);
 }
 .proof .record span {
   font-size: 1.45em;
-  color: var(--accent);
+  color: var(--text);
   transition: transform 0.25s;
 }
 .proof a:hover span {
@@ -485,9 +481,7 @@ blockquote .star {
   gap: var(--m);
   align-items: center;
   justify-content: space-between;
-  background: var(--panel);
   padding: var(--m);
-  border-left: 2px solid var(--blue);
 }
 .internship p {
   margin: 0;
@@ -557,7 +551,7 @@ blockquote .star {
   letter-spacing: 0.005em;
 }
 .feature-title h2 span {
-  color: var(--accent);
+  color: var(--text);
 }
 .feature-title::after,
 .stack-title::after {
@@ -600,14 +594,12 @@ blockquote .star {
   margin-top: var(--m);
 }
 .bio a span {
-  color: var(--accent);
+  color: var(--text);
   font-size: 1.6em;
   line-height: 1;
 }
 #apart {
-  background: linear-gradient(110deg, var(--gunmetal), var(--panel));
   padding: clamp(20px, 2vw, 44px);
-  border-left: 3px solid var(--blue);
 }
 .feature h3,
 .discipline h4 {
@@ -643,7 +635,7 @@ blockquote .star {
 }
 #apart dd {
   font: var(--num);
-  color: var(--accent);
+  color: var(--text);
 }
 .stack-title {
   margin: var(--l) 0 var(--m);
@@ -671,7 +663,7 @@ blockquote .star {
   font-size: clamp(19px, 1.48vw, 30px);
 }
 .discipline svg {
-  color: var(--accent);
+  color: var(--text);
   width: 1.1em;
   height: 1.1em;
   stroke-width: 1.7;
@@ -697,8 +689,6 @@ blockquote .star {
   gap: var(--m);
 }
 #principles article {
-  border: var(--line);
-  background: var(--gunmetal);
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
@@ -733,7 +723,7 @@ blockquote .star {
   padding: var(--m);
 }
 .principle-copy small {
-  color: var(--accent);
+  color: var(--text-muted);
   font-size: clamp(11px, 0.86vw, 16px);
 }
 .principle-copy h3 {
@@ -855,7 +845,7 @@ blockquote .star {
     inset: 0 auto 0 0;
     width: 55%;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, var(--rim), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
     animation: light-sweep 850ms ease-out var(--lag, 0ms) both;
   }
   blockquote.entering {
@@ -927,13 +917,10 @@ header {
   position: sticky;
   top: 0;
   z-index: 8;
-  background: var(--bg);
-  border-bottom: var(--line);
   justify-content: space-between;
 }
 header.scrolled {
-  background: var(--glass);
-  backdrop-filter: blur(18px);
+  background: rgba(10, 10, 10, 0.72);
 }
 #progress {
   position: absolute;
@@ -941,15 +928,15 @@ header.scrolled {
   height: 2px;
   transform: scaleX(0);
   transform-origin: left;
-  background: var(--blue);
+  background: var(--text);
 }
 .mark {
   width: 42px;
   height: 30px;
-  color: var(--paper);
+  color: var(--text);
 }
 .mark path + path {
-  fill: var(--accent-ink);
+  fill: var(--text-muted);
 }
 .brand {
   font: 650 clamp(17px, 1.3vw, 24px)/1 Inter;
@@ -958,21 +945,21 @@ header.scrolled {
 nav {
   gap: clamp(20px, 2.5vw, 52px);
   font-size: clamp(14px, 1vw, 18px);
-  color: var(--soft);
+  color: var(--text);
 }
 nav a {
   padding-block: var(--s);
   position: relative;
 }
 nav a[aria-current] {
-  color: var(--paper);
+  color: var(--text);
 }
 nav a[aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 2px;
   height: 2px;
-  background: var(--accent-ink);
+  background: var(--text);
 }
 #menu,
 .mobile-cv {
@@ -991,26 +978,27 @@ nav a[aria-current]::after {
 }
 .talk {
   min-height: 42px;
-  border: 1px solid var(--metal);
+  border: 1px solid var(--border-strong);
   border-radius: 60px;
   font-size: clamp(14px, 1vw, 18px);
 }
 .primary {
-  background: var(--button);
-  color: white;
+  background: var(--text);
+  color: #111111;
 }
 .secondary {
-  border: 1px solid var(--metal);
-  background: var(--glass);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
 }
 .primary:hover {
-  background: var(--button-hover);
-  color: white;
+  background: #ffffff;
+  color: #111111;
 }
 .secondary:hover,
 .talk:hover {
-  background: var(--paper);
-  color: var(--bg);
+  background: var(--text);
+  color: #111111;
+  border-color: var(--text);
 }
 .talk svg,
 .project-go svg,
@@ -1048,7 +1036,7 @@ nav a[aria-current]::after {
   left: 3.7%;
   width: 92.6%;
   height: 64%;
-  fill: url(#developer-fade) var(--blue);
+  fill: url(#developer-fade) var(--word-top);
   z-index: -3;
   mask-image: linear-gradient(black 5%, #000c 53%, transparent);
 }
@@ -1103,10 +1091,10 @@ h1 {
 }
 h1 span,
 .star {
-  color: var(--accent-ink);
+  color: var(--text-muted);
 }
 .intro h2 {
-  color: var(--accent);
+  color: var(--text);
   margin-top: var(--m);
   font-size: clamp(23px, 2vw, 40px);
   letter-spacing: 0.02em;
@@ -1125,33 +1113,34 @@ aside {
   right: var(--pad);
   width: 17.6%;
   max-width: 330px;
+  padding: clamp(16px, 1.4vw, 26px);
 }
 .award-note {
-  color: var(--paper);
+  color: var(--text);
   font: 550 clamp(14px, 1.1vw, 20px)/1.4 Inter;
   letter-spacing: -0.02em;
-  margin-bottom: clamp(28px, 4.2vw, 84px);
+  margin-bottom: clamp(18px, 2vw, 32px);
 }
 .award-note svg {
   box-sizing: content-box;
   width: 1.4em;
   height: 1.4em;
-  padding: 0.7em;
+  padding: 0.6em;
   border-radius: 50%;
-  background: var(--glass);
-  color: var(--accent);
-  border: var(--outline);
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 .award-note small {
   display: block;
   margin-top: 0.36em;
-  color: var(--soft);
+  color: var(--text-muted);
 }
 .stats > div {
   border-top: var(--line);
   gap: 1.2em;
-  padding: clamp(17px, 1.4vw, 30px) 0;
-  color: var(--soft);
+  padding: clamp(14px, 1.2vw, 24px) 0;
+  color: var(--text-muted);
 }
 .stats > div:last-child {
   padding-bottom: 0.25em;
@@ -1161,7 +1150,7 @@ aside {
   font-size: clamp(36px, 3.6vw, 68px);
   letter-spacing: -0.02em;
   min-width: 1.68em;
-  color: var(--highlight);
+  color: var(--text);
 }
 .hero-foot {
   position: absolute;
@@ -1179,17 +1168,14 @@ aside {
   content: "";
   width: 7px;
   height: 7px;
-  box-shadow:
-    0 0 0 4px var(--glow),
-    0 0 14px var(--blue);
   border-radius: 50%;
-  background: var(--highlight);
+  background: var(--text);
 }
 .down {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  color: var(--muted);
+  color: var(--text-muted);
 }
 .social {
   gap: var(--m);
@@ -1200,7 +1186,7 @@ aside {
 .social svg,
 .down svg,
 .jump svg {
-  color: var(--highlight);
+  color: var(--text);
 }
 /* Work */
 #projects,
@@ -1221,7 +1207,7 @@ aside {
 .heading h2:after,
 .feature-title h2:after {
   content: ".";
-  color: var(--accent-ink);
+  color: var(--text-muted);
 }
 .heading hr {
   flex: 1;
@@ -1246,10 +1232,12 @@ summary {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  border: var(--line);
-  background: var(--panel);
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+#list article {
+  border: var(--line);
+  background: var(--surface);
 }
 .card {
   transition:
@@ -1259,9 +1247,8 @@ summary {
 }
 .card:hover {
   transform: translateY(-5px);
-  border-color: var(--highlight);
-  box-shadow: 0 12px 42px var(--glow);
-  color: var(--paper);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text);
 }
 .art,
 #list img,
@@ -1293,7 +1280,7 @@ summary {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #030613ab, transparent 85%);
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.72), transparent 85%);
 }
 .cover-2:before {
   background-position: 50% 50%;
@@ -1340,7 +1327,7 @@ summary {
 }
 .caption small,
 .archive-body small {
-  color: var(--accent);
+  color: var(--text-muted);
 }
 .caption p,
 .archive-body p {
@@ -1355,7 +1342,7 @@ summary {
   padding-top: var(--m);
 }
 .project-go svg {
-  color: var(--accent);
+  color: var(--text);
 }
 .more,
 .more ul,
@@ -1397,7 +1384,7 @@ summary::-webkit-details-marker {
 summary:after {
   content: "+";
   font: 400 1.5em Inter;
-  color: var(--accent);
+  color: var(--text);
 }
 details[open] summary:after {
   content: "−";
@@ -1408,8 +1395,9 @@ details[open] summary:after {
   border-radius: 60px;
 }
 .filters button[aria-pressed="true"] {
-  background: var(--blue);
-  color: white;
+  background: var(--text);
+  color: #111111;
+  border-color: var(--text);
 }
 #list {
   padding-bottom: var(--l);
@@ -1436,7 +1424,7 @@ details[open] summary:after {
 }
 /* Profile, credentials and contact */
 #apart {
-  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  border-radius: var(--radius-lg);
 }
 #apart dl div {
   display: flex;
@@ -1500,16 +1488,15 @@ details[open] summary:after {
   margin-top: 0.3em;
 }
 .proof .record:hover img {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--text);
 }
 .internship {
-  background: var(--panel);
-  border-radius: 0 var(--radius) var(--radius) 0;
+  border-radius: var(--radius-lg);
   padding: var(--l);
 }
 .internship svg {
   font-size: 1.7em;
-  color: var(--accent);
+  color: var(--text);
 }
 .internship p {
   flex: 1;
@@ -1550,7 +1537,7 @@ details[open] summary:after {
 }
 i {
   border-radius: 50%;
-  border: var(--outline);
+  border: 1px solid var(--border-strong);
   width: 2.6em;
   aspect-ratio: 1;
   display: grid;
@@ -1562,22 +1549,20 @@ ol li {
   gap: 0;
 }
 ol li i {
-  color: var(--accent);
+  color: var(--text);
 }
 li i + div {
   font-size: 0.96em;
 }
 ol h3 {
-  color: var(--paper);
+  color: var(--text);
   font: 600 1.05em/1.6 Inter;
   text-transform: none;
   letter-spacing: -0.02em;
 }
 blockquote {
-  background:
-    radial-gradient(ellipse at 85% 90%, #174cae66, transparent 65%),
-    linear-gradient(120deg, var(--charcoal), var(--nav));
-  padding-right: var(--pad) !important;
+  padding: var(--xl) calc(var(--pad) * 0.7);
+  margin: var(--m) var(--pad) var(--m) 0;
   font-size: clamp(21px, 1.9vw, 40px);
   letter-spacing: -0.035em;
 }
@@ -1604,23 +1589,29 @@ blockquote a {
   font-size: 0.58em;
   vertical-align: middle;
 }
+.rows {
+  padding: var(--s) var(--m);
+}
 .rows > * {
   min-width: 0;
   gap: var(--s);
   font-size: clamp(14px, 1.05vw, 20px);
 }
+.rows > *:last-child {
+  border-bottom: 0;
+}
 .rows i {
-  color: var(--accent);
+  color: var(--text);
 }
 .rows a {
   overflow-wrap: anywhere;
 }
 #copy {
   padding: var(--s);
-  color: var(--soft);
+  color: var(--text-muted);
 }
 #copy:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 footer {
   justify-content: space-between;
@@ -1693,8 +1684,8 @@ output {
   margin-top: var(--s);
 }
 ::selection {
-  background: var(--blue);
-  color: white;
+  background: var(--text);
+  color: #111111;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -1941,7 +1932,9 @@ output {
     display: none;
   }
   nav a[aria-current] {
-    color: var(--accent);
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
   #hero {
     height: auto;
@@ -2299,5 +2292,363 @@ form button:disabled {
 @media (min-width: 741px) and (max-height: 620px) {
   h1 {
     font-size: min(9.3vw, 88px);
+  }
+}
+
+/* Monochrome glassmorphism system */
+.feature,
+.band,
+#awards,
+#projects,
+#contact {
+  background: var(--bg);
+}
+.band li i {
+  background: var(--bg);
+}
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 22px 11px rgba(255, 255, 255, 0.02);
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  pointer-events: none;
+}
+.glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), transparent, rgba(255, 255, 255, 0.15));
+  pointer-events: none;
+}
+
+/* Hero elements overlapping the photo or big DEVELOPER word */
+.glass-over {
+  background: rgba(10, 10, 10, 0.5);
+}
+aside.glass-card {
+  position: absolute;
+  padding: clamp(14px, 1.2vw, 22px);
+}
+aside.glass-card .stats > div {
+  gap: 0.9em;
+}
+aside.glass-card .stats b {
+  font-size: clamp(32px, 3.1vw, 58px);
+  min-width: 1.48em;
+}
+@media (max-width: 740px) {
+  aside.glass-card {
+    position: relative;
+  }
+}
+
+/* Navigation bar: square corners, keep sticky position & overflow for mobile menu */
+header.glass-card {
+  position: sticky;
+  border-radius: 0;
+  overflow: visible;
+  border-inline: 0;
+  border-top: 0;
+}
+header.glass-card::after {
+  display: none;
+}
+header.scrolled.glass-card {
+  background: rgba(10, 10, 10, 0.65);
+}
+
+/* Preserve Résumé button corner radius alongside primary button */
+.secondary.glass-card {
+  border-radius: var(--radius);
+  border-color: var(--border-strong);
+}
+.secondary.glass-card:hover {
+  background: var(--text);
+  color: #111111;
+  border-color: var(--text);
+}
+
+/* Avoid double glass border on nested controls & clean button hover states */
+a.card:hover,
+a.primary:hover,
+a.secondary:hover,
+a.brand:hover,
+a.award-note:hover,
+a.proof:hover,
+.proof a.record:hover,
+a#back-to-top:hover,
+a.foot-logo:hover {
+  text-decoration: none;
+}
+
+/* Flat award pills: keep clean padding and contrast on all viewports */
+.honors .record span {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Quote block spacing inside .band grid */
+.band > blockquote.glass-card {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  margin: var(--l) var(--pad) var(--l) var(--l);
+  padding: var(--xl) var(--l);
+}
+@media (max-width: 1140px) {
+  .band > blockquote.glass-card {
+    margin: var(--l) var(--pad);
+  }
+}
+@media (max-width: 740px) {
+  .glass-card {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  nav {
+    background: var(--surface);
+  }
+  aside.glass-card {
+    margin-top: var(--l);
+    padding: var(--m);
+  }
+  aside.glass-card .stats {
+    margin-top: 0;
+  }
+  aside.glass-card .award-note {
+    margin-bottom: 0;
+  }
+  .band > blockquote.glass-card {
+    margin: var(--m) var(--pad) var(--l);
+    padding: var(--l) var(--m);
+  }
+  .honors .record:nth-of-type(1) span,
+  .honors .record:nth-of-type(2) span {
+    padding: 0.3em 0.7em;
+  }
+}
+
+/* Soft static light behind Projects, About, Manifesto, Quote (.band), and Contact */
+#projects,
+#about,
+#manifesto,
+.band,
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+#projects::before,
+#about::before,
+#manifesto::before,
+.band::before,
+#contact::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.09), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+#projects::before {
+  top: 6%;
+  left: -80px;
+}
+#about::before {
+  top: 8%;
+  right: -60px;
+}
+#manifesto::before {
+  top: 10%;
+  left: 18%;
+}
+.band::before {
+  bottom: -40px;
+  right: -40px;
+}
+#contact::before {
+  top: 50%;
+  left: 38%;
+  transform: translateY(-50%);
+}
+
+/* Solid fallback when backdrop-filter is unsupported or reduced transparency is preferred */
+@supports not ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .glass-card,
+  .glass-over,
+  header.scrolled.glass-card {
+    background: var(--surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-card,
+  .glass-over,
+  header.scrolled.glass-card {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* UI polish & responsive audit fixes */
+/* 1. Keep quote CTA sparkle inline instead of orphaned on a separate line */
+blockquote a .star {
+  display: inline;
+  margin-top: 0;
+  font-size: 1em;
+  vertical-align: baseline;
+}
+blockquote a {
+  text-wrap: balance;
+}
+
+/* 2. Align copy icon flush-right inside Contact details glass card */
+.rows #copy {
+  margin-left: auto;
+}
+
+/* 3. Back-to-top sits in the right gutter clear of archive cards */
+#back-to-top {
+  bottom: 14px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  line-height: 38px;
+}
+
+/* 4. Frosted glass Contact dialog with clean close button and textarea */
+dialog {
+  background: rgba(20, 20, 20, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+dialog .close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+dialog .close:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+}
+textarea {
+  resize: none;
+}
+@supports not ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  dialog {
+    background: var(--surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  dialog {
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* 5. Tablet (741px - 960px): prevent hero stats clipping & cramped 3-col cards */
+@media (min-width: 741px) and (max-width: 960px) {
+  aside.glass-card {
+    width: clamp(164px, 21.5vw, 196px);
+    padding: 14px 16px;
+  }
+  aside.glass-card .stats > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25em;
+    padding: 10px 0;
+  }
+  aside.glass-card .stats b {
+    font-size: 30px;
+    min-width: 0;
+  }
+  aside.glass-card .award-note {
+    margin-bottom: 12px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards .card:last-child {
+    grid-column: 1 / -1;
+  }
+  .cards .card:last-child .art {
+    aspect-ratio: 3.2;
+  }
+}
+
+/* 6. Mobile (<=740px): clean menu focus box, breathable hero rail, >=44px tap targets */
+@media (max-width: 740px) {
+  nav.visible {
+    column-gap: var(--m);
+  }
+  nav a {
+    width: fit-content;
+    padding-inline: 4px;
+    outline-offset: 2px;
+  }
+  .brand {
+    min-height: 44px;
+  }
+  .talk {
+    min-height: 42px;
+  }
+  .award-note {
+    min-height: 44px;
+  }
+  .bio a {
+    min-height: 44px;
+  }
+  .more ul {
+    gap: 0 var(--m);
+  }
+  .more ul a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .rows a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .hero-foot {
+    padding-right: 48px;
+    font-size: 9.5px;
+    gap: 8px;
+  }
+  .social {
+    gap: 0.7em;
+  }
+  #ambient-toggle {
+    width: 38px;
+    height: 38px;
+    bottom: calc(var(--rail) / 2 - 19px);
   }
 }

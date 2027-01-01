@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080808" />
-  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-blue.webp" media="(min-width:741px)" />
-  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-blue-mobile.webp" media="(max-width:740px)" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-mono.webp" media="(min-width:741px)" />
+  <link rel="preload" as="image" fetchpriority="high" href="assets/kumar-mono-mobile.webp" media="(max-width:740px)" />
   <link rel="canonical" href="https://kumarbabu.app/" />
   <link rel="preload" href="assets/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="style.css" />
@@ -37,7 +37,7 @@
 
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
-  <header>
+  <header class="glass-card">
     <div id="progress"></div>
     <a class="brand" href="#hero" aria-label="Kumar Babu, back to top"><svg viewBox="0 0 56 36" aria-hidden="true"
         class="mark">
@@ -76,8 +76,8 @@
       <svg class="word" viewBox="0 0 1000 420" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <linearGradient id="developer-fade" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset=".06" stop-color="var(--blue)" />
-            <stop offset=".88" stop-color="var(--charcoal)" />
+            <stop offset=".06" stop-color="var(--word-top)" />
+            <stop offset=".88" stop-color="var(--surface)" />
             <stop offset="1" stop-color="var(--bg)" />
           </linearGradient>
         </defs>
@@ -88,10 +88,9 @@
       <div class="atmosphere" aria-hidden="true"></div>
       <div class="portrait">
         <picture>
-          <source media="(max-width:740px)" srcset="assets/kumar-blue-mobile.webp" />
-          <img src="assets/kumar-blue.webp" width="1122" height="1402" fetchpriority="high"
-            alt="Kumar Babu wearing a black suit coat and a silver lapel pin with blue rim lighting"
-            alt="Kumar Babu wearing a black blazer and open-collar black shirt with blue rim lighting" />
+          <source media="(max-width:740px)" srcset="assets/kumar-mono-mobile.webp" />
+          <img src="assets/kumar-mono.webp" width="1122" height="1402" fetchpriority="high"
+            alt="Kumar Babu wearing a black blazer and open-collar black shirt with subtle rim lighting" />
         </picture>
       </div>
       <button id="ambient-toggle" aria-label="Pause background animation" hidden></button>
@@ -111,7 +110,7 @@
               <path d="M12 5v14" />
               <path d="m19 12-7 7-7-7" />
             </svg></a>
-          <a class="secondary" href="kumarbabu%20resume.pdf" download="Kumar_Babu_Resume.pdf">Résumé
+          <a class="secondary glass-card glass-over" href="kumarbabu%20resume.pdf" download="Kumar_Babu_Resume.pdf">Résumé
             <svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24"
               height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
@@ -121,7 +120,7 @@
             </svg></a>
         </div>
       </div>
-      <aside aria-label="Experience">
+      <aside class="glass-card glass-over" aria-label="Experience">
         <a class="award-note" href="#awards" title="See awards and certificates"><svg aria-hidden="true"
             class="lucide lucide-trophy" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -177,7 +176,7 @@
           </svg></a>
       </div>
       <div class="cards">
-        <a class="card" href="https://github.com/phaneendrakumarbabu/shadow-graph" target="_blank" rel="noopener">
+        <a class="card glass-card" href="https://github.com/phaneendrakumarbabu/shadow-graph" target="_blank" rel="noopener">
           <div class="art cover-1" aria-hidden="true">
             <span><svg aria-hidden="true" class="lucide lucide-waypoints" xmlns="http://www.w3.org/2000/svg" width="24"
                 height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -209,7 +208,7 @@
             </div>
           </div>
         </a>
-        <a class="card" href="https://github.com/phaneendrakumarbabu/rag-customer-support" target="_blank"
+        <a class="card glass-card" href="https://github.com/phaneendrakumarbabu/rag-customer-support" target="_blank"
           rel="noopener">
           <div class="art cover-2" aria-hidden="true">
             <span><svg aria-hidden="true" class="lucide lucide-audio-lines" xmlns="http://www.w3.org/2000/svg"
@@ -241,7 +240,7 @@
             </div>
           </div>
         </a>
-        <a class="card" href="https://wanderwise-ai-main.vercel.app" target="_blank" rel="noopener">
+        <a class="card glass-card" href="https://wanderwise-ai-main.vercel.app" target="_blank" rel="noopener">
           <div class="art cover-3" aria-hidden="true">
             <span><svg aria-hidden="true" class="lucide lucide-mountain" xmlns="http://www.w3.org/2000/svg" width="24"
                 height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -317,7 +316,7 @@
           </p>
           <a href="#contact"><span aria-hidden="true">✦</span> Available for remote work ↗</a>
         </div>
-        <div id="apart">
+        <div id="apart" class="glass-card">
           <h3>What sets me apart</h3>
           <p>
             When I build a security tool, I design the warning as carefully as
@@ -425,7 +424,7 @@
         <a href="#process">Work process ↓</a>
       </div>
       <div id="principles">
-        <article>
+        <article class="glass-card">
           <div class="principle-art">
             <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-strategy.webp" alt="" />
             <span aria-hidden="true">01</span>
@@ -439,7 +438,7 @@
             </p>
           </div>
         </article>
-        <article>
+        <article class="glass-card">
           <div class="principle-art">
             <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-architecture.webp"
               alt="" />
@@ -454,7 +453,7 @@
             </p>
           </div>
         </article>
-        <article>
+        <article class="glass-card">
           <div class="principle-art">
             <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-ui.webp" alt="" />
             <span aria-hidden="true">03</span>
@@ -468,7 +467,7 @@
             </p>
           </div>
         </article>
-        <article>
+        <article class="glass-card">
           <div class="principle-art">
             <img width="512" height="320" loading="lazy" decoding="async" src="assets/principle-ai.webp" alt="" />
             <span aria-hidden="true">04</span>
@@ -570,7 +569,7 @@
           <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div class="internship">
+      <div class="internship glass-card">
         <svg aria-hidden="true" class="lucide lucide-briefcase-business" xmlns="http://www.w3.org/2000/svg" width="24"
           height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round">
@@ -692,11 +691,11 @@
           </li>
         </ol>
       </section>
-      <blockquote>
+      <blockquote class="glass-card">
         <b>“</b>Great software isn't just built to work. It's built to last,
         and to be safe.
         <div class="script">Kumarbabu</div>
-        <a href="#contact">Let's build something great together <span class="star">✦</span></a>
+        <a href="#contact">Let's build something great together&nbsp;<span class="star">✦</span></a>
       </blockquote>
     </div>
     <section id="contact">
@@ -716,7 +715,7 @@
           </svg>
         </button>
       </div>
-      <div class="rows">
+      <div class="rows glass-card">
         <div>
           <i><!-- @license lucide-static v1.94.0 - ISC -->
             <svg aria-hidden="true" class="lucide lucide-mail" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
